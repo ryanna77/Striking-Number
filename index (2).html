@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memancing Trigonometri — Matematika SMA/SMK</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Fredoka & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX for crisp trigonometry formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.84) 0%, transparent 38%),
+        radial-gradient(circle at 86% 18%, rgba(153, 246, 228, 0.6) 0%, transparent 42%),
+        linear-gradient(180deg, #bae6fd 0%, #7dd3fc 32%, #0ea5e9 66%, #0369a1 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    @keyframes boatFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1.2deg); }
+    }
+
+    @keyframes bobberFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50% { transform: translate(-50%, -50%) translateY(-4px); }
+    }
+
+    @keyframes bobberBite {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) translateY(8px) rotate(-14deg); }
+      50% { transform: translate(-50%, -50%) translateY(-6px) rotate(14deg); }
+      75% { transform: translate(-50%, -50%) translateY(8px) rotate(-12deg); }
+    }
+
+    @keyframes waveRipple {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(2.3); opacity: 0; }
+    }
+
+    @keyframes fishCruising {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(22px) translateY(-5px); }
+    }
+
+    @keyframes panelEnter {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes missShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .boat-float {
+      animation: boatFloat 3.5s ease-in-out infinite;
+    }
+
+    .bobber-float {
+      animation: bobberFloat 1.5s ease-in-out infinite;
+    }
+
+    .bobber-bite {
+      animation: bobberBite 0.28s ease-in-out infinite;
+    }
+
+    .wave-ripple {
+      animation: waveRipple 1.2s ease-out infinite;
+    }
+
+    .fish-cruising {
+      animation: fishCruising 3.4s ease-in-out infinite;
+    }
+
+    .panel-enter {
+      animation: panelEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .miss-shake {
+      animation: missShake 0.38s ease-in-out;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(2, 132, 199, 0.42);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- 1. Header: Tropical Marine Theme + SMA/SMK Badge + Independent BGM & SFX Controls -->
+  <header class="sticky top-0 z-30 glass-card border-b border-white/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <button id="headerBrandBtn" data-action="go-main-menu" type="button" class="flex items-center gap-2.5 text-left cursor-pointer group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-600 via-teal-600 to-cyan-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11a4 4 0 0 1-8 0v-1" />
+            <path d="m12 6 3-3" />
+            <path d="M3 20c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 4-0.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-display font-bold text-base sm:text-lg text-slate-900 leading-none">Memancing Trigonometri</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 border border-teal-200 text-[10px] sm:text-xs font-extrabold">
+              Matematika SMA/SMK
+            </span>
+          </div>
+          <span class="text-[11px] font-semibold text-sky-800 hidden sm:block mt-0.5">
+            Game Edukasi Persamaan Trigonometri Interaktif
+          </span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="bgmToggleBtn" data-action="toggle-bgm" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer transition-colors shadow-2xs flex items-center gap-1.5">
+          <span id="bgmIcon">🎵</span>
+          <span>BGM</span>
+          <span id="bgmStateTag" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/20">ON</span>
+        </button>
+
+        <button id="sfxToggleBtn" data-action="toggle-sfx" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer transition-colors shadow-2xs flex items-center gap-1.5">
+          <span id="sfxIcon">🔊</span>
+          <span>SFX</span>
+          <span id="sfxStateTag" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/20">ON</span>
+        </button>
+
+        <button id="headerMenuBtn" data-action="go-main-menu" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 border border-sky-200 text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+          🏠 Menu Utama
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 max-w-sm hidden pointer-events-none">
+    <div id="toastCard" class="rounded-2xl px-4 py-3 shadow-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-slate-900 text-white border-slate-700">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">Pesan</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- ================================================================= -->
+    <!-- MAIN MENU VIEW                                                    -->
+    <!-- ================================================================= -->
+    <section id="mainMenuView" class="space-y-6 panel-enter">
+      <!-- Top Hero & Live Summary Card -->
+      <div class="glass-card rounded-3xl border border-white/90 shadow-xl overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 text-sky-950 border border-sky-200 text-xs font-extrabold">
+                <span>🌴</span>
+                <span>Laut Tropis • Mekanika Memancing Fish It</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                Memancing Trigonometri
+              </h1>
+
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Lempar kail dengan bar kekuatan, sigap saat muncul <strong>IKAN MENGGIGIT!</strong>, jaga indikator tetap di zona hijau saat menggulung kail, lalu pecahkan 10 soal persamaan trigonometri.
+              </p>
+            </div>
+
+            <!-- Summary Strip: Skor, Progres Soal 1-10, Akurasi -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Skor</div>
+                <div id="menuScoreValue" class="text-xl sm:text-2xl font-mono font-extrabold text-amber-950 mt-0.5">0</div>
+              </div>
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Progres Soal</div>
+                <div id="menuProgressValue" class="text-xl sm:text-2xl font-mono font-extrabold text-sky-950 mt-0.5">0/10</div>
+              </div>
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-teal-50/90 border border-teal-200">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">Akurasi</div>
+                <div id="menuAccuracyValue" class="text-xl sm:text-2xl font-mono font-extrabold text-teal-950 mt-0.5">0%</div>
+              </div>
+            </div>
+
+            <!-- Primary CTA & Reset Progres -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="primaryPlayBtn" data-action="start-fishing" type="button" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold text-sm sm:text-base shadow-md cursor-pointer transition-all flex items-center gap-2">
+                <span>🎣</span>
+                <span id="primaryPlayLabel">Mulai Memancing</span>
+              </button>
+
+              <button id="resetProgressBtn" data-action="reset-progress" type="button" class="px-4 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-slate-800 hover:text-rose-900 border border-slate-200 hover:border-rose-300 font-bold text-xs sm:text-sm cursor-pointer transition-colors flex items-center gap-1.5">
+                <span>🔄</span>
+                <span>Reset Progres</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tropical Boat & 4 Fish Tier Preview Panel -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-cyan-100 via-sky-200 to-sky-600 p-5 sm:p-6 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-white/80 relative overflow-hidden min-h-[260px]">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-3 py-1 rounded-full bg-white/90 text-sky-950 border border-sky-200 text-xs font-extrabold shadow-2xs">
+                4 Tingkatan Ikan
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-300/95 text-amber-950 text-xs font-extrabold">
+                ☀️ Laut Tropis
+              </span>
+            </div>
+
+            <div class="flex justify-center my-1 z-10">
+              <svg class="w-56 h-32 boat-float drop-shadow-sm" viewBox="0 0 240 135" fill="none" aria-label="Ilustrasi perahu nelayan tropis dan ikan">
+                <circle cx="38" cy="24" r="11" fill="#fde047" />
+                <ellipse cx="182" cy="24" rx="18" ry="7" fill="#ffffff" opacity="0.85" />
+                <path d="M126 62 Q166 26 204 12" stroke="#78350f" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="204" y1="12" x2="208" y2="112" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 2" />
+                <circle cx="208" cy="114" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
+                <circle cx="114" cy="43" r="8.5" fill="#fed7aa" />
+                <path d="M103 40 Q114 30 126 40 Z" fill="#0d9488" />
+                <path d="M105 53 L124 53 L128 73 L101 73 Z" fill="#0284c7" />
+                <path d="M26 75 L168 75 L148 104 L46 104 Z" fill="#b45309" stroke="#78350f" stroke-width="2.5" />
+                <path d="M36 85 L158 85" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+                <path d="M56 120 Q67 113 78 120 Q67 127 56 120 Z" fill="#fb923c" />
+                <path d="M56 120 L49 116 L49 124 Z" fill="#ea580c" />
+                <path d="M138 121 Q151 114 164 121 Q151 128 138 121 Z" fill="#2dd4bf" />
+                <path d="M164 121 L171 117 L171 125 Z" fill="#0d9488" />
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-extrabold z-10">
+              <div class="px-2 py-1.5 rounded-xl bg-white/90 text-sky-950 border border-sky-200">🐠 +100</div>
+              <div class="px-2 py-1.5 rounded-xl bg-white/90 text-teal-950 border border-teal-200">🐡 +150</div>
+              <div class="px-2 py-1.5 rounded-xl bg-white/90 text-amber-950 border border-amber-200">🐟 +200</div>
+              <div class="px-2 py-1.5 rounded-xl bg-white/90 text-rose-950 border border-rose-200">🐋 +300</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 Grid: 4 Clickable Learning Element Cards -->
+      <div class="glass-card rounded-3xl border border-white/90 shadow-xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Unsur Pembelajaran Terstruktur</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">4 Modul Utama Memancing Trigonometri</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-950 border border-sky-200 self-start sm:self-auto">
+            Klik kartu untuk membuka modal
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Card 1: Tujuan Pembelajaran -->
+          <button id="openTujuanCardBtn" data-action="open-modal" data-modal="tujuan" type="button" class="text-left p-5 sm:p-6 rounded-2xl bg-white/90 hover:bg-sky-50/90 border-2 border-sky-200 hover:border-sky-400 shadow-xs cursor-pointer transition-all group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                🎯
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 block">1. Tujuan Pembelajaran</span>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Target Capaian Trigonometri</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Memahami persamaan $\sin$, $\cos$, $\tan$ derajat &amp; radian, interval penyelesaian, serta strategi bentuk sederhana dan kuadrat.
+                </p>
+                <div class="text-xs font-extrabold text-sky-700 pt-1">Buka Modal Tujuan Pembelajaran →</div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 2: Materi Ajar -->
+          <button id="openMateriCardBtn" data-action="open-modal" data-modal="materi" type="button" class="text-left p-5 sm:p-6 rounded-2xl bg-white/90 hover:bg-teal-50/90 border-2 border-teal-200 hover:border-teal-400 shadow-xs cursor-pointer transition-all group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                📘
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 block">2. Materi Ajar</span>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Rumus Umum, Substitusi $k$ &amp; Contoh</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Rumus umum derajat &amp; radian, langkah substitusi $k \in \mathbb{Z}$, dan contoh soal Sin, Cos, Tan interaktif dengan KaTeX.
+                </p>
+                <div class="text-xs font-extrabold text-teal-700 pt-1">Buka Modal Materi Ajar →</div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 3: Tipe Ikan & Panduan -->
+          <button id="openIkanCardBtn" data-action="open-modal" data-modal="ikan" type="button" class="text-left p-5 sm:p-6 rounded-2xl bg-white/90 hover:bg-amber-50/90 border-2 border-amber-200 hover:border-amber-400 shadow-xs cursor-pointer transition-all group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                🐟
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block">3. Tipe Ikan &amp; Panduan</span>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Poin Kelangkaan &amp; Alur 4 Tahap Fish It</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Common (+100), Rare (+150), Epic (+200), Mythic (+300) serta panduan Cast, Bite, Reel, dan Jawab Soal.
+                </p>
+                <div class="text-xs font-extrabold text-amber-800 pt-1">Buka Modal Tipe Ikan &amp; Panduan →</div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 4: Refleksi Pembelajaran -->
+          <button id="openRefleksiCardBtn" data-action="open-modal" data-modal="refleksi" type="button" class="text-left p-5 sm:p-6 rounded-2xl bg-white/90 hover:bg-sky-50/90 border-2 border-sky-200 hover:border-sky-400 shadow-xs cursor-pointer transition-all group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-700 text-white flex items-center justify-center text-xl shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                📓
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 block">4. Refleksi Pembelajaran</span>
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Rekap Capaian, Jurnal &amp; Ulangi Soal Salah</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Tinjau skor, akurasi, jenis soal perlu diulang, simpan refleksi ke <em>localStorage</em>, salin ringkasan, atau main lagi.
+                </p>
+                <div class="text-xs font-extrabold text-sky-800 pt-1">Buka Modal Refleksi Pembelajaran →</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- FISHING ARENA VIEW (4-Step Fish It + 10 Trigonometry Questions)  -->
+    <!-- ================================================================= -->
+    <section id="fishingArenaView" class="hidden space-y-5 panel-enter">
+      <!-- Top Arena Bar -->
+      <div class="glass-card rounded-3xl border border-white/90 shadow-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span id="arenaQuestionIndicator" class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white font-mono text-xs sm:text-sm font-extrabold shadow-2xs">
+            Soal 1 dari 10
+          </span>
+          <span id="arenaScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 border border-amber-300 font-mono text-xs sm:text-sm font-extrabold">
+            ⭐ Skor: 0
+          </span>
+          <span id="arenaFishTierBadge" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            🐠 Common • +100 pts
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button data-action="open-modal" data-modal="materi" type="button" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-950 border border-teal-200 text-xs font-extrabold cursor-pointer">
+            📘 Materi
+          </button>
+          <button data-action="open-modal" data-modal="refleksi" type="button" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-200 text-xs font-extrabold cursor-pointer">
+            📓 Refleksi
+          </button>
+          <button data-action="go-main-menu" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold cursor-pointer">
+            🏠 Menu Utama
+          </button>
+        </div>
+      </div>
+
+      <!-- 12-Column Arena Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left 7 Cols: Boat, Water Pond, Swimming Rarity Fish & 4-Stage Fish It Controls -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="arenaSceneCard" class="rounded-3xl overflow-hidden border-2 border-white shadow-xl bg-white">
+            <!-- Boat & Stage Pill -->
+            <div class="relative h-28 sm:h-32 bg-gradient-to-b from-sky-100 via-cyan-100 to-sky-200 px-4 py-2.5 flex items-center justify-between overflow-hidden">
+              <div class="space-y-1 z-10">
+                <span id="stageStatusPill" class="inline-block px-3.5 py-1 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-2xs">
+                  Tahap 1/4: Lempar Kail (Cast)
+                </span>
+                <div id="arenaTopicLabel" class="text-xs font-bold text-sky-900 pl-1">
+                  Sinus Dasar
+                </div>
+              </div>
+
+              <svg class="w-36 h-24 boat-float shrink-0 z-10" viewBox="0 0 210 120" fill="none" aria-label="Perahu pemancing">
+                <path d="M110 56 Q146 24 182 12" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+                <circle cx="98" cy="39" r="8" fill="#fed7aa" />
+                <path d="M88 36 Q98 27 109 36 Z" fill="#0d9488" />
+                <path d="M90 48 L108 48 L111 66 L87 66 Z" fill="#0284c7" />
+                <path d="M22 68 L146 68 L128 94 L38 94 Z" fill="#b45309" stroke="#78350f" stroke-width="2.2" />
+              </svg>
+            </div>
+
+            <!-- Water Pond with Swimming Fish & Bobber -->
+            <div data-action="pond-area-click" class="relative h-64 sm:h-72 bg-gradient-to-b from-sky-500 via-sky-700 to-slate-900 overflow-hidden cursor-pointer">
+              <div class="absolute inset-x-0 top-0 h-1.5 bg-cyan-200/80 z-10"></div>
+
+              <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" aria-hidden="true">
+                <line id="fishingLineSvg" x1="78%" y1="0" x2="54%" y2="118" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="4 3" opacity="0" />
+              </svg>
+
+              <div id="fishingBobber" class="hidden absolute z-20 bobber-float pointer-events-none" style="left: 54%; top: 44%;">
+                <div id="bobberRippleEl" class="hidden absolute left-1/2 top-1/2 w-11 h-11 rounded-full border-2 border-cyan-200 wave-ripple"></div>
+                <div class="w-5 h-5 rounded-full bg-gradient-to-b from-rose-500 to-white border-2 border-slate-900 shadow-md"></div>
+              </div>
+
+              <!-- Bite Alert Banner: "IKAN MENGGIGIT!" -->
+              <div id="biteAlertBanner" class="hidden absolute inset-x-4 top-4 z-30 flex justify-center pointer-events-none">
+                <div class="px-4 py-2 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg border-2 border-white animate-bounce">
+                  ❗ IKAN MENGGIGIT! Tarik kail sekarang (Klik / Spasi)!
+                </div>
+              </div>
+
+              <div id="pondFishContainer" class="absolute inset-0 z-10 p-3"></div>
+            </div>
+          </div>
+
+          <!-- 4-Stage Fishing Control Deck -->
+          <div class="glass-card rounded-3xl border border-white/90 shadow-xl p-5 space-y-4">
+            <!-- Stage 1: Cast -->
+            <div id="stageCastBox" class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Tahap 1 • Lempar Kail (Cast)</div>
+                  <p class="text-xs sm:text-sm text-slate-600">Bar kekuatan bergerak. Klik tombol/kolam atau tekan <strong>Spasi</strong> untuk melempar kail.</p>
+                </div>
+                <span id="castPowerBadge" class="font-mono text-sm font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-950">0%</span>
+              </div>
+
+              <div class="w-full h-5 rounded-full bg-slate-200 p-0.5 border border-slate-300 overflow-hidden">
+                <div id="castBarFill" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-500"></div>
+              </div>
+
+              <button id="castBtn" data-action="cast-action" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm sm:text-base shadow-sm cursor-pointer transition-colors flex items-center justify-center gap-2">
+                <span>🎣</span>
+                <span>Lempar Kail (Spasi)</span>
+              </button>
+            </div>
+
+            <!-- Stage 2: Bite -->
+            <div id="stageBiteBox" class="hidden space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Tahap 2 • Gigitan (Bite)</div>
+                  <p id="biteDescText" class="text-xs sm:text-sm text-slate-600">Menunggu ikan menyambar umpan...</p>
+                </div>
+                <span class="text-xl">❗</span>
+              </div>
+
+              <button id="biteHookBtn" data-action="bite-action" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-sm cursor-pointer transition-colors flex items-center justify-center gap-2">
+                <span>⚡</span>
+                <span>Tarik Kail Saat Menggigit! (Spasi)</span>
+              </button>
+            </div>
+
+            <!-- Stage 3: Reel with Green Target Zone -->
+            <div id="stageReelBox" class="hidden space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Tahap 3 • Gulung / Tarik Kail (Reel)</div>
+                  <p class="text-xs sm:text-sm text-slate-600">Tahan klik/tekan atau tekan <strong>Spasi</strong> berulang agar indikator berada di <strong>Zona Hijau (42%–78%)</strong> hingga 100%.</p>
+                </div>
+                <span id="reelPercentBadge" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-950 shrink-0">0%</span>
+              </div>
+
+              <!-- Tension Gauge with Green Target Zone -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold text-slate-600">
+                  <span>Indikator Tarikan (Zona Hijau: 42%–78%)</span>
+                  <span id="tensionStatusText" class="font-mono text-amber-700">Sesuaikan Tarikan</span>
+                </div>
+                <div class="relative w-full h-6 rounded-full bg-slate-200 border border-slate-300 overflow-hidden">
+                  <div class="absolute top-0 bottom-0 bg-emerald-400/55 border-x-2 border-emerald-600" style="left: 42%; width: 36%;"></div>
+                  <div id="tensionPointerEl" class="absolute top-0 bottom-0 w-2.5 -ml-1 rounded-full bg-slate-950 border border-white shadow-xs" style="left: 50%;"></div>
+                </div>
+              </div>
+
+              <!-- Catch Progress Bar (0% -> 100%) -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold text-slate-600">
+                  <span>Progres Mengangkat Ikan</span>
+                  <span id="catchProgressReadout" class="font-mono text-teal-700">0%</span>
+                </div>
+                <div class="w-full h-5 rounded-full bg-slate-200 p-0.5 border border-slate-300 overflow-hidden">
+                  <div id="reelCatchFill" class="h-full w-0 rounded-full bg-gradient-to-r from-teal-500 to-emerald-400"></div>
+                </div>
+              </div>
+
+              <button id="reelActionBtn" data-action="reel-action" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base shadow-sm cursor-pointer transition-colors flex items-center justify-center gap-2 select-none">
+                <span>🪝</span>
+                <span>Tahan / Tekan Spasi Berulang untuk Reel</span>
+              </button>
+            </div>
+
+            <!-- Stage 4 Ready Status -->
+            <div id="stageLandedBox" class="hidden flex flex-wrap items-center justify-between gap-3 py-1">
+              <div class="flex items-center gap-2.5">
+                <span id="landedFishEmoji" class="text-2xl">🐠</span>
+                <div>
+                  <div id="landedFishTitle" class="text-sm font-extrabold text-teal-950">Ikan Berhasil Diangkat!</div>
+                  <div class="text-xs text-slate-600">Jawab soal persamaan trigonometri di panel kanan.</div>
+                </div>
+              </div>
+              <button data-action="retry-cast" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+                Lempar Ulang
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Stage 4 Trigonometry Question & Step-by-Step Feedback -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-3xl border border-white/90 shadow-xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Tahap 4 • Soal &amp; Jawaban Trigonometri</span>
+              <span id="questionLockTag" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                Angkat Ikan Dulu (100%)
+              </span>
+            </div>
+
+            <p id="questionPromptText" class="text-sm sm:text-base font-bold text-slate-900 leading-snug"></p>
+
+            <div id="questionEquationBox" class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center text-lg sm:text-xl font-bold text-slate-950"></div>
+
+            <div id="questionChoicesList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Feedback / Hint / Step-by-Step Explanation -->
+          <div id="feedbackCard" class="hidden rounded-3xl border shadow-xl p-5 sm:p-6 space-y-3 panel-enter">
+            <div class="flex items-center gap-2.5">
+              <span id="feedbackIcon" class="text-2xl">🎉</span>
+              <div>
+                <h3 id="feedbackTitle" class="font-bold text-base sm:text-lg"></h3>
+                <p id="feedbackSubtitle" class="text-xs font-semibold opacity-80"></p>
+              </div>
+            </div>
+
+            <div id="feedbackBody" class="text-xs sm:text-sm space-y-2 leading-relaxed"></div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button id="nextQuestionBtn" data-action="next-question" type="button" class="hidden px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer shadow-2xs">
+                Soal Berikutnya →
+              </button>
+              <button id="openReflectionAfterQuizBtn" data-action="open-modal" data-modal="refleksi" type="button" class="hidden px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-xs sm:text-sm cursor-pointer shadow-2xs">
+                Ringkasan Hasil &amp; Refleksi 📓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- MODAL DIALOG FOR THE 4 LEARNING MODULES                             -->
+  <!-- ================================================================= -->
+  <div id="learningModalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border-2 border-sky-200 shadow-2xl panel-enter">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200 px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="modalHeaderIcon" class="text-2xl">📘</span>
+          <div>
+            <div id="modalHeaderKicker" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Modul</div>
+            <h2 id="modalHeaderTitle" class="font-bold text-lg sm:text-xl text-slate-900">Judul Modal</h2>
+          </div>
+        </div>
+        <button data-action="close-modal" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs sm:text-sm cursor-pointer">
+          ✕ Tutup
+        </button>
+      </div>
+      <div id="modalBodyContent" class="p-5 sm:p-7 space-y-5"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =================================================================
+      // 1. Web Audio API Synthesizer: BGM + Action SFX
+      // =================================================================
+      const AudioEngine = {
+        ctx: null,
+        bgmOn: true,
+        sfxOn: true,
+        bgmTimer: null,
+        noteIndex: 0,
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(function () {});
+          }
+          return this.ctx;
+        },
+
+        playTone(freq, duration, waveType, gainPeak, delaySec) {
+          if (!this.sfxOn) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+
+          const start = ctx.currentTime + (delaySec || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = waveType || 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(gainPeak || 0.12, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(start);
+          osc.stop(start + duration + 0.02);
+        },
+
+        startBgm() {
+          this.stopBgm();
+          if (!this.bgmOn) return;
+          const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 440.00, 392.00, 329.63];
+          this.bgmTimer = setInterval(() => {
+            if (!this.bgmOn) return;
+            const ctx = this.ensureCtx();
+            if (!ctx) return;
+            const freq = notes[this.noteIndex % notes.length];
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.022, t + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(t);
+            osc.stop(t + 0.5);
+            this.noteIndex += 1;
+          }, 540);
+        },
+
+        stopBgm() {
+          if (this.bgmTimer) {
+            clearInterval(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        },
+
+        uiClick() {
+          this.playTone(640, 0.06, 'sine', 0.08, 0);
+        },
+
+        castSfx() {
+          this.playTone(520, 0.1, 'triangle', 0.12, 0);
+          this.playTone(250, 0.15, 'sine', 0.11, 0.06);
+          this.playTone(170, 0.14, 'triangle', 0.09, 0.15);
+        },
+
+        biteSfx() {
+          this.playTone(880, 0.09, 'square', 0.08, 0);
+          this.playTone(1174.66, 0.14, 'triangle', 0.12, 0.09);
+        },
+
+        reelSfx(progress) {
+          this.playTone(500 + Math.min(450, progress * 4.2), 0.07, 'triangle', 0.1, 0);
+        },
+
+        correctSfx() {
+          this.playTone(523.25, 0.1, 'triangle', 0.14, 0);
+          this.playTone(659.25, 0.1, 'triangle', 0.14, 0.08);
+          this.playTone(783.99, 0.12, 'triangle', 0.15, 0.16);
+          this.playTone(1046.5, 0.24, 'sine', 0.16, 0.24);
+        },
+
+        wrongSfx() {
+          this.playTone(230, 0.16, 'sawtooth', 0.1, 0);
+          this.playTone(155, 0.22, 'sawtooth', 0.1, 0.12);
+        }
+      };
+
+      // =================================================================
+      // 2. Fish Tiers & 10 Progressive Trigonometry Questions
+      // =================================================================
+      const FISH_TIERS = {
+        common: {
+          key: 'common',
+          rarity: 'Common',
+          name: 'Ikan Teri Tropis',
+          emoji: '🐠',
+          points: 100,
+          badgeStyle: 'bg-sky-100 text-sky-950 border border-sky-300'
+        },
+        rare: {
+          key: 'rare',
+          rarity: 'Rare',
+          name: 'Ikan Kerapu Karang',
+          emoji: '🐡',
+          points: 150,
+          badgeStyle: 'bg-teal-100 text-teal-950 border border-teal-300'
+        },
+        epic: {
+          key: 'epic',
+          rarity: 'Epic',
+          name: 'Ikan Pari Manta',
+          emoji: '🐟',
+          points: 200,
+          badgeStyle: 'bg-amber-100 text-amber-950 border border-amber-300'
+        },
+        mythic: {
+          key: 'mythic',
+          rarity: 'Mythic',
+          name: 'Paus Trigono Agung',
+          emoji: '🐋',
+          points: 300,
+          badgeStyle: 'bg-rose-100 text-rose-950 border border-rose-300'
+        }
+      };
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          tier: 'common',
+          topic: 'Sinus Dasar (0° ≤ x ≤ 360°)',
+          prompt: 'Tentukan himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '\\sin x = \\frac{1}{2}',
+          options: [
+            { id: 'A', label: '\\{30^\\circ, 150^\\circ\\}', correct: true },
+            { id: 'B', label: '\\{30^\\circ, 210^\\circ\\}', correct: false },
+            { id: 'C', label: '\\{60^\\circ, 120^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{30^\\circ, 330^\\circ\\}', correct: false }
+          ],
+          hint: 'Nilai $\\sin 30^\\circ = \\frac{1}{2}$. Gunakan $x = \\alpha + k \\cdot 360^\\circ$ atau $x = (180^\\circ - \\alpha) + k \\cdot 360^\\circ$.',
+          steps: [
+            'Sudut acuan $\\alpha = 30^\\circ$ karena $\\sin 30^\\circ = \\frac{1}{2}$.',
+            'Cabang 1: $x = 30^\\circ + k \\cdot 360^\\circ \\implies 30^\\circ$ (untuk $k=0$).',
+            'Cabang 2: $x = (180^\\circ - 30^\\circ) + k \\cdot 360^\\circ = 150^\\circ + k \\cdot 360^\\circ \\implies 150^\\circ$ (untuk $k=0$).'
+          ]
+        },
+        {
+          id: 2,
+          tier: 'common',
+          topic: 'Kosinus Dasar (0° ≤ x ≤ 360°)',
+          prompt: 'Tentukan himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '\\cos x = \\frac{1}{2}\\sqrt{3}',
+          options: [
+            { id: 'A', label: '\\{60^\\circ, 300^\\circ\\}', correct: false },
+            { id: 'B', label: '\\{30^\\circ, 330^\\circ\\}', correct: true },
+            { id: 'C', label: '\\{30^\\circ, 150^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{45^\\circ, 315^\\circ\\}', correct: false }
+          ],
+          hint: 'Nilai $\\cos 30^\\circ = \\frac{1}{2}\\sqrt{3}$. Gunakan $x = \\pm 30^\\circ + k \\cdot 360^\\circ$.',
+          steps: [
+            '$\\cos x = \\cos 30^\\circ$, maka $\\alpha = 30^\\circ$.',
+            'Rumus kosinus: $x = 30^\\circ + k \\cdot 360^\\circ$ atau $x = -30^\\circ + k \\cdot 360^\\circ$.',
+            'Pada $[0^\\circ, 360^\\circ]$: $k=0 \\implies 30^\\circ$, dan untuk $k=1$ cabang negatif $\\implies -30^\\circ + 360^\\circ = 330^\\circ$.'
+          ]
+        },
+        {
+          id: 3,
+          tier: 'common',
+          topic: 'Tangen Dasar (0° ≤ x ≤ 360°)',
+          prompt: 'Tentukan himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '\\tan x = 1',
+          options: [
+            { id: 'A', label: '\\{45^\\circ, 135^\\circ\\}', correct: false },
+            { id: 'B', label: '\\{45^\\circ, 315^\\circ\\}', correct: false },
+            { id: 'C', label: '\\{45^\\circ, 225^\\circ\\}', correct: true },
+            { id: 'D', label: '\\{30^\\circ, 210^\\circ\\}', correct: false }
+          ],
+          hint: '$\\tan 45^\\circ = 1$ dan periode tangen adalah $180^\\circ$ ($x = \\alpha + k \\cdot 180^\\circ$).',
+          steps: [
+            'Karena $\\tan 45^\\circ = 1$, maka $\\alpha = 45^\\circ$.',
+            'Rumus umum tangen: $x = 45^\\circ + k \\cdot 180^\\circ$.',
+            'Substitusi $k = 0 \\implies 45^\\circ$ dan $k = 1 \\implies 45^\\circ + 180^\\circ = 225^\\circ$.'
+          ]
+        },
+        {
+          id: 4,
+          tier: 'rare',
+          topic: 'Kosinus Negatif & Kuadran',
+          prompt: 'Cari himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '\\cos x = -\\frac{1}{2}',
+          options: [
+            { id: 'A', label: '\\{120^\\circ, 240^\\circ\\}', correct: true },
+            { id: 'B', label: '\\{60^\\circ, 300^\\circ\\}', correct: false },
+            { id: 'C', label: '\\{150^\\circ, 210^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{120^\\circ, 300^\\circ\\}', correct: false }
+          ],
+          hint: 'Kosinus bernilai negatif di Kuadran II dan III. $\\cos 120^\\circ = -\\frac{1}{2}$.',
+          steps: [
+            '$\\cos x = \\cos 120^\\circ$, sehingga $\\alpha = 120^\\circ$.',
+            'Gunakan $x = \\pm 120^\\circ + k \\cdot 360^\\circ$.',
+            'Untuk $k=0 \\implies 120^\\circ$, dan untuk $k=1$ pada cabang negatif $\\implies -120^\\circ + 360^\\circ = 240^\\circ$.'
+          ]
+        },
+        {
+          id: 5,
+          tier: 'rare',
+          topic: 'Substitusi k & Kuadran',
+          prompt: 'Tentukan himpunan penyelesaian untuk $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '2\\sin x + \\sqrt{2} = 0',
+          options: [
+            { id: 'A', label: '\\{135^\\circ, 225^\\circ\\}', correct: false },
+            { id: 'B', label: '\\{225^\\circ, 315^\\circ\\}', correct: true },
+            { id: 'C', label: '\\{45^\\circ, 315^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{120^\\circ, 240^\\circ\\}', correct: false }
+          ],
+          hint: 'Ubah menjadi $\\sin x = -\\frac{1}{2}\\sqrt{2}$. Sinus negatif di Kuadran III dan IV.',
+          steps: [
+            '$2\\sin x + \\sqrt{2} = 0 \\implies \\sin x = -\\frac{1}{2}\\sqrt{2}$.',
+            'Sudut acuan $45^\\circ$ di Kuadran III ($225^\\circ$) dan Kuadran IV ($315^\\circ$).',
+            'Pada $0^\\circ \\le x \\le 360^\\circ$, diperoleh $\\{225^\\circ, 315^\\circ\\}$.'
+          ]
+        },
+        {
+          id: 6,
+          tier: 'rare',
+          topic: 'Sinus dalam Radian (0 ≤ x ≤ 2π)',
+          prompt: 'Tentukan himpunan penyelesaian dalam radian pada $0 \\le x \\le 2\\pi$:',
+          equation: '\\sin x = \\frac{1}{2}\\sqrt{3}',
+          options: [
+            { id: 'A', label: '\\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}', correct: false },
+            { id: 'B', label: '\\left\\{\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right\\}', correct: true },
+            { id: 'C', label: '\\left\\{\\frac{\\pi}{3}, \\frac{4\\pi}{3}\\right\\}', correct: false },
+            { id: 'D', label: '\\left\\{\\frac{2\\pi}{3}, \\frac{5\\pi}{3}\\right\\}', correct: false }
+          ],
+          hint: '$\\sin \\frac{\\pi}{3} = \\frac{1}{2}\\sqrt{3}$. Cabang kedua sinus dalam radian adalah $\\pi - \\alpha$.',
+          steps: [
+            '$\\sin x = \\sin \\frac{\\pi}{3}$, maka $\\alpha = \\frac{\\pi}{3}$.',
+            'Cabang 1: $x = \\frac{\\pi}{3} + k \\cdot 2\\pi$; Cabang 2: $x = \\left(\\pi - \\frac{\\pi}{3}\\right) + k \\cdot 2\\pi = \\frac{2\\pi}{3} + k \\cdot 2\\pi$.',
+            'Untuk $k = 0$ pada $[0, 2\\pi]$, himpunan penyelesaiannya $\\left\\{\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right\\}$.'
+          ]
+        },
+        {
+          id: 7,
+          tier: 'epic',
+          topic: 'Kosinus dalam Radian (0 ≤ x ≤ 2π)',
+          prompt: 'Tentukan himpunan penyelesaian dalam radian pada $0 \\le x \\le 2\\pi$:',
+          equation: '\\cos x = -\\frac{1}{2}\\sqrt{2}',
+          options: [
+            { id: 'A', label: '\\left\\{\\frac{\\pi}{4}, \\frac{7\\pi}{4}\\right\\}', correct: false },
+            { id: 'B', label: '\\left\\{\\frac{3\\pi}{4}, \\frac{5\\pi}{4}\\right\\}', correct: true },
+            { id: 'C', label: '\\left\\{\\frac{3\\pi}{4}, \\frac{7\\pi}{4}\\right\\}', correct: false },
+            { id: 'D', label: '\\left\\{\\frac{5\\pi}{4}, \\frac{7\\pi}{4}\\right\\}', correct: false }
+          ],
+          hint: '$\\cos \\frac{3\\pi}{4} = -\\frac{1}{2}\\sqrt{2}$. Gunakan $x = \\pm \\frac{3\\pi}{4} + k \\cdot 2\\pi$.',
+          steps: [
+            '$\\cos x = \\cos \\frac{3\\pi}{4}$, sehingga $\\alpha = \\frac{3\\pi}{4}$.',
+            'Untuk $k=0$: $x = \\frac{3\\pi}{4}$. Untuk $k=1$ pada cabang negatif: $x = -\\frac{3\\pi}{4} + 2\\pi = \\frac{5\\pi}{4}$.',
+            'Himpunan penyelesaiannya adalah $\\left\\{\\frac{3\\pi}{4}, \\frac{5\\pi}{4}\\right\\}$.'
+          ]
+        },
+        {
+          id: 8,
+          tier: 'epic',
+          topic: 'Tangen Sudut Ganda (0° ≤ x ≤ 180°)',
+          prompt: 'Tentukan himpunan penyelesaian untuk $0^\\circ \\le x \\le 180^\\circ$:',
+          equation: '\\tan(2x) = \\sqrt{3}',
+          options: [
+            { id: 'A', label: '\\{30^\\circ, 120^\\circ\\}', correct: true },
+            { id: 'B', label: '\\{60^\\circ, 150^\\circ\\}', correct: false },
+            { id: 'C', label: '\\{30^\\circ, 60^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{60^\\circ, 120^\\circ\\}', correct: false }
+          ],
+          hint: 'Selesaikan dulu $2x = 60^\\circ + k \\cdot 180^\\circ$, lalu bagi $2$ agar menjadi $x = 30^\\circ + k \\cdot 90^\\circ$.',
+          steps: [
+            '$\\tan(2x) = \\tan 60^\\circ \\implies 2x = 60^\\circ + k \\cdot 180^\\circ$.',
+            'Bagi kedua ruas dengan $2$: $x = 30^\\circ + k \\cdot 90^\\circ$.',
+            'Pada $0^\\circ \\le x \\le 180^\\circ$: $k=0 \\implies 30^\\circ$ dan $k=1 \\implies 120^\\circ$.'
+          ]
+        },
+        {
+          id: 9,
+          tier: 'mythic',
+          topic: 'Persamaan Kuadrat Kosinus',
+          prompt: 'Tentukan himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '2\\cos^2 x - \\cos x = 0',
+          options: [
+            { id: 'A', label: '\\{60^\\circ, 90^\\circ, 270^\\circ, 300^\\circ\\}', correct: true },
+            { id: 'B', label: '\\{30^\\circ, 90^\\circ, 270^\\circ, 330^\\circ\\}', correct: false },
+            { id: 'C', label: '\\{60^\\circ, 120^\\circ, 240^\\circ, 300^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{0^\\circ, 60^\\circ, 300^\\circ, 360^\\circ\\}', correct: false }
+          ],
+          hint: 'Faktorkan $\\cos x (2\\cos x - 1) = 0$, lalu selesaikan $\\cos x = 0$ dan $\\cos x = \\frac{1}{2}$.',
+          steps: [
+            'Faktorkan: $\\cos x (2\\cos x - 1) = 0 \\implies \\cos x = 0$ atau $\\cos x = \\frac{1}{2}$.',
+            '$\\cos x = 0$ pada $[0^\\circ, 360^\\circ]$ menghasilkan $\\{90^\\circ, 270^\\circ\\}$.',
+            '$\\cos x = \\frac{1}{2}$ pada $[0^\\circ, 360^\\circ]$ menghasilkan $\\{60^\\circ, 300^\\circ\\}$. Gabungannya: $\\{60^\\circ, 90^\\circ, 270^\\circ, 300^\\circ\\}$.'
+          ]
+        },
+        {
+          id: 10,
+          tier: 'mythic',
+          topic: 'Persamaan Kuadrat Sinus',
+          prompt: 'Tentukan himpunan penyelesaian pada interval $0^\\circ \\le x \\le 360^\\circ$:',
+          equation: '2\\sin^2 x - \\sin x - 1 = 0',
+          options: [
+            { id: 'A', label: '\\{30^\\circ, 150^\\circ, 270^\\circ\\}', correct: false },
+            { id: 'B', label: '\\{90^\\circ, 210^\\circ, 330^\\circ\\}', correct: true },
+            { id: 'C', label: '\\{60^\\circ, 120^\\circ, 270^\\circ\\}', correct: false },
+            { id: 'D', label: '\\{90^\\circ, 150^\\circ, 300^\\circ\\}', correct: false }
+          ],
+          hint: 'Misalkan $u = \\sin x$: $(2u + 1)(u - 1) = 0$, sehingga $\\sin x = -\\frac{1}{2}$ atau $\\sin x = 1$.',
+          steps: [
+            'Misalkan $u = \\sin x$: $2u^2 - u - 1 = (2u + 1)(u - 1) = 0$.',
+            '$\\sin x = -\\frac{1}{2}$ pada $[0^\\circ, 360^\\circ]$ memberi $x = 210^\\circ$ dan $x = 330^\\circ$.',
+            '$\\sin x = 1$ pada $[0^\\circ, 360^\\circ]$ memberi $x = 90^\\circ$. HP $= \\{90^\\circ, 210^\\circ, 330^\\circ\\}$.'
+          ]
+        }
+      ];
+
+      // =================================================================
+      // 3. Game State & localStorage Reflection Persistence
+      // =================================================================
+      const REFLECTION_KEY = 'memancing_trigono_refleksi_v7';
+
+      const state = {
+        view: 'main-menu', // 'main-menu' | 'arena'
+        score: 0,
+        questionIdx: 0,
+        answeredCorrect: false,
+
+        stage: 'cast', // 'cast' | 'bite' | 'reel' | 'question'
+        castPower: 15,
+        castDir: 1,
+        castInterval: null,
+        biteTimeout: null,
+
+        reelProgress: 0,
+        tensionPos: 56,
+        holdingReel: false,
+        reelRaf: null,
+        lastReelTime: 0,
+        tapHoldTimer: null,
+
+        records: {}
+      };
+
+      function initRecords() {
+        state.records = {};
+        QUESTIONS.forEach(function (q) {
+          state.records[q.id] = {
+            status: 'unanswered', // 'unanswered' | 'correct' | 'wrong'
+            attempts: 0
+          };
+        });
+      }
+
+      initRecords();
+
+      // =================================================================
+      // 4. Math Rendering (KaTeX) & Toast Helper
+      // =================================================================
+      function renderMath(container) {
+        const target = container || document.body;
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(target, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // Safe fallback
+          }
+        }
+      }
+
+      let toastTimeout = null;
+      function showToast(icon, text, kind) {
+        const banner = document.getElementById('toastBanner');
+        const card = document.getElementById('toastCard');
+        document.getElementById('toastIcon').textContent = icon || '✨';
+        document.getElementById('toastText').textContent = text || '';
+
+        let style = 'rounded-2xl px-4 py-3 shadow-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 ';
+        if (kind === 'success') {
+          style += 'bg-teal-900 text-white border-teal-600';
+        } else if (kind === 'warn') {
+          style += 'bg-amber-950 text-white border-amber-600';
+        } else {
+          style += 'bg-slate-900 text-white border-slate-700';
+        }
+        card.className = style;
+
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          banner.classList.add('hidden');
+        }, 2400);
+      }
+
+      function refreshHeaderAndSummary() {
+        const solvedCount = QUESTIONS.filter(function (q) {
+          return state.records[q.id].status === 'correct';
+        }).length;
+        const attemptedCount = QUESTIONS.filter(function (q) {
+          return state.records[q.id].attempts > 0;
+        }).length;
+        const accuracy = attemptedCount > 0 ? Math.round((solvedCount / attemptedCount) * 100) : 0;
+
+        document.getElementById('menuScoreValue').textContent = String(state.score);
+        document.getElementById('menuProgressValue').textContent = solvedCount + '/10';
+        document.getElementById('menuAccuracyValue').textContent = accuracy + '%';
+
+        const hasProgress = solvedCount > 0 || state.score > 0 || state.questionIdx > 0;
+        document.getElementById('primaryPlayLabel').textContent =
+          hasProgress && solvedCount < QUESTIONS.length ? 'Lanjutkan Memancing' : 'Mulai Memancing';
+
+        document.getElementById('bgmIcon').textContent = AudioEngine.bgmOn ? '🎵' : '🔇';
+        document.getElementById('bgmStateTag').textContent = AudioEngine.bgmOn ? 'ON' : 'OFF';
+        document.getElementById('bgmToggleBtn').setAttribute('aria-pressed', String(AudioEngine.bgmOn));
+
+        document.getElementById('sfxIcon').textContent = AudioEngine.sfxOn ? '🔊' : '🔕';
+        document.getElementById('sfxStateTag').textContent = AudioEngine.sfxOn ? 'ON' : 'OFF';
+        document.getElementById('sfxToggleBtn').setAttribute('aria-pressed', String(AudioEngine.sfxOn));
+      }
+
+      // =================================================================
+      // 5. Navigation & 4 Learning Modals
+      // =================================================================
+      function clearFishingTimers() {
+        if (state.castInterval) {
+          clearInterval(state.castInterval);
+          state.castInterval = null;
+        }
+        if (state.biteTimeout) {
+          clearTimeout(state.biteTimeout);
+          state.biteTimeout = null;
+        }
+        if (state.reelRaf) {
+          cancelAnimationFrame(state.reelRaf);
+          state.reelRaf = null;
+        }
+        if (state.tapHoldTimer) {
+          clearTimeout(state.tapHoldTimer);
+          state.tapHoldTimer = null;
+        }
+        state.holdingReel = false;
+      }
+
+      function switchView(targetView) {
+        AudioEngine.uiClick();
+        if (AudioEngine.bgmOn && !AudioEngine.bgmTimer) {
+          AudioEngine.startBgm();
+        }
+
+        state.view = targetView;
+        const menuEl = document.getElementById('mainMenuView');
+        const arenaEl = document.getElementById('fishingArenaView');
+
+        if (targetView === 'arena') {
+          menuEl.classList.add('hidden');
+          arenaEl.classList.remove('hidden');
+          arenaEl.classList.remove('panel-enter');
+          void arenaEl.offsetWidth;
+          arenaEl.classList.add('panel-enter');
+          renderArenaQuestion();
+        } else {
+          clearFishingTimers();
+          arenaEl.classList.add('hidden');
+          menuEl.classList.remove('hidden');
+          menuEl.classList.remove('panel-enter');
+          void menuEl.offsetWidth;
+          menuEl.classList.add('panel-enter');
+          refreshHeaderAndSummary();
+        }
+
+        renderMath(document.body);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openLearningModal(type) {
+        AudioEngine.uiClick();
+        const backdrop = document.getElementById('learningModalBackdrop');
+        const iconEl = document.getElementById('modalHeaderIcon');
+        const kickerEl = document.getElementById('modalHeaderKicker');
+        const titleEl = document.getElementById('modalHeaderTitle');
+        const bodyEl = document.getElementById('modalBodyContent');
+
+        if (type === 'tujuan') {
+          iconEl.textContent = '🎯';
+          kickerEl.textContent = '1. Tujuan Pembelajaran';
+          titleEl.textContent = 'Tujuan Pembelajaran Persamaan Trigonometri';
+          bodyEl.innerHTML = `
+            <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                <div class="font-extrabold text-sky-950">1. Persamaan Trigonometri Dasar</div>
+                <p class="mt-1">Memahami konsep penyelesaian persamaan trigonometri dasar $\\sin x = \\sin \\alpha$, $\\cos x = \\cos \\alpha$, dan $\\tan x = \\tan \\alpha$ dalam satuan derajat maupun radian.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200">
+                <div class="font-extrabold text-teal-950">2. Himpunan Penyelesaian pada Interval</div>
+                <p class="mt-1">Menentukan himpunan penyelesaian pada interval tertentu (seperti $0^\\circ \\le x \\le 360^\\circ$ atau $0 \\le x \\le 2\\pi$) dengan substitusi nilai $k \\in \\mathbb{Z}$ secara tepat.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="font-extrabold text-amber-950">3. Bentuk Sederhana &amp; Persamaan Kuadrat</div>
+                <p class="mt-1">Menerapkan strategi sudut ganda, pemfaktoran, dan identitas trigonometri untuk menyelesaikan bentuk sederhana maupun bentuk kuadrat.</p>
+              </div>
+            </div>
+            <div class="flex justify-end pt-2">
+              <button data-action="start-fishing" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm cursor-pointer">
+                🎣 Mulai Memancing
+              </button>
+            </div>
+          `;
+        } else if (type === 'materi') {
+          iconEl.textContent = '📘';
+          kickerEl.textContent = '2. Materi Ajar';
+          titleEl.textContent = 'Rumus Umum, Langkah Substitusi k & Contoh Interaktif';
+          bodyEl.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+                <div class="font-extrabold text-sky-950">Sinus ($\\sin x = \\sin \\alpha$)</div>
+                <div>Derajat: $x = \\alpha + k \\cdot 360^\\circ$ atau $(180^\\circ - \\alpha) + k \\cdot 360^\\circ$</div>
+                <div>Radian: $x = \\alpha + k \\cdot 2\\pi$ atau $(\\pi - \\alpha) + k \\cdot 2\\pi$</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 space-y-1.5">
+                <div class="font-extrabold text-teal-950">Kosinus ($\\cos x = \\cos \\alpha$)</div>
+                <div>Derajat: $x = \\pm \\alpha + k \\cdot 360^\\circ$</div>
+                <div>Radian: $x = \\pm \\alpha + k \\cdot 2\\pi$</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+                <div class="font-extrabold text-amber-950">Tangen ($\\tan x = \\tan \\alpha$)</div>
+                <div>Derajat: $x = \\alpha + k \\cdot 180^\\circ$</div>
+                <div>Radian: $x = \\alpha + k \\cdot \\pi$</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
+              <div class="font-extrabold text-slate-900">Langkah Substitusi $k \\in \\mathbb{Z}$ pada Interval:</div>
+              <p class="text-slate-700">1) Sederhanakan persamaan atau faktorkan jika berbentuk kuadrat. 2) Tulis rumus umum sesuai fungsi trigonometri. 3) Substitusikan bilangan bulat $k = 0, 1, 2, \\dots$ dan pilih nilai $x$ yang berada di dalam interval.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-sky-200 shadow-2xs space-y-3 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-sky-950">Contoh Soal Interaktif (Pilih Sin / Cos / Tan):</span>
+                <div class="flex items-center gap-1.5">
+                  <button data-action="switch-example" data-example="sin" type="button" class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-950 font-extrabold text-xs cursor-pointer">Contoh Sin</button>
+                  <button data-action="switch-example" data-example="cos" type="button" class="px-3 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-950 font-extrabold text-xs cursor-pointer">Contoh Cos</button>
+                  <button data-action="switch-example" data-example="tan" type="button" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs cursor-pointer">Contoh Tan</button>
+                </div>
+              </div>
+              <div id="materiExamplePanel" class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-100 space-y-1.5 text-slate-800"></div>
+            </div>
+          `;
+          renderMateriExample('sin');
+        } else if (type === 'ikan') {
+          iconEl.textContent = '🐟';
+          kickerEl.textContent = '3. Tipe Ikan & Panduan';
+          titleEl.textContent = 'Tingkatan Ikan, Poin & Panduan 4 Tahap Fish It';
+          bodyEl.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-sky-950">🐠 Common — Ikan Teri Tropis (Soal 1–3)</div>
+                  <div class="text-xs text-slate-600">Persamaan dasar $\\sin, \\cos, \\tan$ derajat</div>
+                </div>
+                <span class="font-mono font-extrabold px-2.5 py-1 rounded-lg bg-sky-600 text-white">+100</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-teal-950">🐡 Rare — Ikan Kerapu Karang (Soal 4–6)</div>
+                  <div class="text-xs text-slate-600">Kuadran negatif, substitusi $k$ &amp; radian dasar</div>
+                </div>
+                <span class="font-mono font-extrabold px-2.5 py-1 rounded-lg bg-teal-600 text-white">+150</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-amber-950">🐟 Epic — Ikan Pari Manta (Soal 7–8)</div>
+                  <div class="text-xs text-slate-600">Kosinus radian &amp; tangen sudut ganda</div>
+                </div>
+                <span class="font-mono font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 text-white">+200</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-rose-950">🐋 Mythic — Paus Trigono Agung (Soal 9–10)</div>
+                  <div class="text-xs text-slate-600">Persamaan kuadrat trigonometri</div>
+                </div>
+                <span class="font-mono font-extrabold px-2.5 py-1 rounded-lg bg-rose-600 text-white">+300</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
+              <div class="font-extrabold text-slate-900">Panduan 4 Tahap Memancing ala Fish It:</div>
+              <p class="text-slate-700"><strong>1. Cast (Lempar Kail):</strong> Klik tombol/kolam atau tekan <strong>Spasi</strong> saat bar kekuatan bergerak. <strong>2. Bite (Gigitan):</strong> Tunggu hingga muncul <strong>IKAN MENGGIGIT!</strong> lalu tarik kail tepat waktu. <strong>3. Reel (Tarik Kail):</strong> Tahan klik/tekan atau tekan <strong>Spasi</strong> berulang agar indikator berada di <strong>Zona Hijau</strong> hingga 100%. <strong>4. Jawab Soal:</strong> Pilih opsi jawaban trigonometri yang tepat.</p>
+            </div>
+          `;
+        } else if (type === 'refleksi') {
+          iconEl.textContent = '📓';
+          kickerEl.textContent = '4. Refleksi Pembelajaran';
+          titleEl.textContent = 'Ringkasan Capaian, Refleksi Diri & Ulangi Soal Salah';
+
+          const solvedCount = QUESTIONS.filter(function (q) {
+            return state.records[q.id].status === 'correct';
+          }).length;
+          const attemptedCount = QUESTIONS.filter(function (q) {
+            return state.records[q.id].attempts > 0;
+          }).length;
+          const accuracy = attemptedCount > 0 ? Math.round((solvedCount / attemptedCount) * 100) : 0;
+
+          const masteredTopics = QUESTIONS.filter(function (q) {
+            return state.records[q.id].status === 'correct';
+          }).map(function (q) {
+            return 'Soal ' + q.id + ' (' + q.topic + ')';
+          });
+
+          const needReviewTopics = QUESTIONS.filter(function (q) {
+            return state.records[q.id].status !== 'correct';
+          }).map(function (q) {
+            return 'Soal ' + q.id + ' (' + q.topic + ')';
+          });
+
+          const topicSummaryHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-teal-950">
+                <div class="font-extrabold">Dikuasai (${masteredTopics.length}/10):</div>
+                <p class="mt-1">${masteredTopics.length > 0 ? masteredTopics.join(', ') : 'Belum ada soal yang tuntas benar.'}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                <div class="font-extrabold">Perlu Diulang (${needReviewTopics.length}/10):</div>
+                <p class="mt-1">${needReviewTopics.length > 0 ? needReviewTopics.join(', ') : 'Semua 10 soal sudah dikuasai!'}</p>
+              </div>
+            </div>
+          `;
+
+          const historyRows = QUESTIONS.map(function (q) {
+            const rec = state.records[q.id];
+            const tier = FISH_TIERS[q.tier];
+            let statusBadge = '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px]">Belum Dijawab</span>';
+            if (rec.status === 'correct') {
+              statusBadge = '<span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 font-extrabold text-[11px]">Benar ✓</span>';
+            } else if (rec.status === 'wrong') {
+              statusBadge = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[11px]">Salah / Perlu Ulang</span>';
+            }
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+                <div class="truncate">
+                  <span class="font-mono font-extrabold text-slate-900">Soal ${q.id}</span>
+                  <span class="text-slate-600 ml-1.5">${tier.emoji} ${q.topic}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono text-[11px] text-slate-500">${rec.attempts}x coba</span>
+                  ${statusBadge}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          bodyEl.innerHTML = `
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="text-xs font-bold text-amber-800">Skor Total</div>
+                <div class="text-xl sm:text-2xl font-mono font-extrabold text-amber-950">${state.score}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200">
+                <div class="text-xs font-bold text-teal-800">Akurasi</div>
+                <div class="text-xl sm:text-2xl font-mono font-extrabold text-teal-950">${accuracy}%</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                <div class="text-xs font-bold text-sky-800">Tuntas</div>
+                <div class="text-xl sm:text-2xl font-mono font-extrabold text-sky-950">${solvedCount}/10</div>
+              </div>
+            </div>
+
+            ${topicSummaryHtml}
+
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Riwayat 10 Soal Trigonometri</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1">${historyRows}</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs sm:text-sm">
+              <div class="font-extrabold text-slate-900">Pertanyaan Refleksi Diri (Tersimpan ke localStorage)</div>
+              <div>
+                <label for="reflectionFocusSelect" class="block font-bold text-slate-700 mb-1">Bagian rumus / langkah mana yang paling menantang?</label>
+                <select id="reflectionFocusSelect" data-action="save-reflection" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900">
+                  <option value="Menentukan sudut acuan & kuadran">Menentukan sudut acuan &amp; kuadran</option>
+                  <option value="Substitusi nilai k pada interval">Substitusi nilai $k$ pada interval</option>
+                  <option value="Konversi derajat dan radian">Konversi derajat dan radian</option>
+                  <option value="Persamaan sudut ganda & bentuk kuadrat">Persamaan sudut ganda &amp; bentuk kuadrat</option>
+                </select>
+              </div>
+              <div>
+                <label for="reflectionNoteTextarea" class="block font-bold text-slate-700 mb-1">Catatan refleksi diri &amp; target belajar berikutnya:</label>
+                <textarea id="reflectionNoteTextarea" data-action="save-reflection" rows="2" placeholder="Tuliskan kesalahan yang sering terjadi dan rencana perbaikan Anda..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button data-action="copy-reflection" type="button" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">
+                  📋 Rangkum &amp; Salin
+                </button>
+                <button data-action="retry-wrong-questions" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs cursor-pointer">
+                  🎯 Ulangi Soal yang Salah
+                </button>
+                <button data-action="play-again" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs cursor-pointer">
+                  🎣 Main Lagi
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+        renderMath(bodyEl);
+
+        if (type === 'refleksi') {
+          restoreReflectionForm();
+        }
+      }
+
+      function renderMateriExample(kind) {
+        const panel = document.getElementById('materiExamplePanel');
+        if (!panel) return;
+        if (kind === 'cos') {
+          panel.innerHTML = `
+            <p class="font-bold">Contoh Kosinus: Selesaikan $\\cos x = -\\frac{1}{2}$ pada $0^\\circ \\le x \\le 360^\\circ$.</p>
+            <p>1) $\\cos 120^\\circ = -\\frac{1}{2} \\implies \\alpha = 120^\\circ$.</p>
+            <p>2) $x = \\pm 120^\\circ + k \\cdot 360^\\circ$: untuk $k=0 \\implies 120^\\circ$; untuk $k=1$ cabang negatif $\\implies -120^\\circ + 360^\\circ = 240^\\circ$.</p>
+            <p class="font-extrabold text-teal-800">HP $= \\{120^\\circ, 240^\\circ\\}$.</p>
+          `;
+        } else if (kind === 'tan') {
+          panel.innerHTML = `
+            <p class="font-bold">Contoh Tangen: Selesaikan $\\tan x = \\sqrt{3}$ pada $0 \\le x \\le 2\\pi$.</p>
+            <p>1) $\\tan \\frac{\\pi}{3} = \\sqrt{3} \\implies \\alpha = \\frac{\\pi}{3}$.</p>
+            <p>2) $x = \\frac{\\pi}{3} + k \\cdot \\pi$: untuk $k=0 \\implies \\frac{\\pi}{3}$; untuk $k=1 \\implies \\frac{4\\pi}{3}$.</p>
+            <p class="font-extrabold text-teal-800">HP $= \\left\\{\\frac{\\pi}{3}, \\frac{4\\pi}{3}\\right\\}$.</p>
+          `;
+        } else {
+          panel.innerHTML = `
+            <p class="font-bold">Contoh Sinus: Selesaikan $\\sin x = \\frac{1}{2}$ pada $0^\\circ \\le x \\le 360^\\circ$.</p>
+            <p>1) $\\sin 30^\\circ = \\frac{1}{2} \\implies \\alpha = 30^\\circ$.</p>
+            <p>2) $x = 30^\\circ + k \\cdot 360^\\circ$ ($k=0 \\implies 30^\\circ$) atau $x = (180^\\circ - 30^\\circ) + k \\cdot 360^\\circ = 150^\\circ + k \\cdot 360^\\circ$ ($k=0 \\implies 150^\\circ$).</p>
+            <p class="font-extrabold text-teal-800">HP $= \\{30^\\circ, 150^\\circ\\}$.</p>
+          `;
+        }
+        renderMath(panel);
+      }
+
+      function closeLearningModal() {
+        AudioEngine.uiClick();
+        const backdrop = document.getElementById('learningModalBackdrop');
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+      }
+
+      function getReflectionSummaryText() {
+        const sel = document.getElementById('reflectionFocusSelect');
+        const note = document.getElementById('reflectionNoteTextarea');
+        const solvedCount = QUESTIONS.filter(function (q) {
+          return state.records[q.id].status === 'correct';
+        }).length;
+        const attemptedCount = QUESTIONS.filter(function (q) {
+          return state.records[q.id].attempts > 0;
+        }).length;
+        const accuracy = attemptedCount > 0 ? Math.round((solvedCount / attemptedCount) * 100) : 0;
+
+        return [
+          'Ringkasan Refleksi — Memancing Trigonometri',
+          'Skor: ' + state.score + ' | Tuntas: ' + solvedCount + '/10 | Akurasi: ' + accuracy + '%',
+          'Bagian Menantang: ' + (sel ? sel.value : '-'),
+          'Catatan & Target: ' + (note && note.value.trim() ? note.value.trim() : '-')
+        ].join('\n');
+      }
+
+      function saveReflectionToStorage() {
+        const sel = document.getElementById('reflectionFocusSelect');
+        const note = document.getElementById('reflectionNoteTextarea');
+        try {
+          localStorage.setItem(REFLECTION_KEY, JSON.stringify({
+            focus: sel ? sel.value : '',
+            note: note ? note.value : ''
+          }));
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      function restoreReflectionForm() {
+        try {
+          const raw = localStorage.getItem(REFLECTION_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          const sel = document.getElementById('reflectionFocusSelect');
+          const note = document.getElementById('reflectionNoteTextarea');
+          if (sel && parsed.focus) sel.value = parsed.focus;
+          if (note && parsed.note) note.value = parsed.note;
+        } catch (e) {
+          // Ignore storage error
+        }
+      }
+
+      function copyReflectionSummary() {
+        saveReflectionToStorage();
+        const text = getReflectionSummaryText();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('📋', 'Ringkasan refleksi disalin ke clipboard!', 'success');
+        } catch (e) {
+          showToast('ℹ️', 'Silakan salin teks refleksi secara manual.', 'info');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // =================================================================
+      // 6. 4-Stage Fish It Gameplay & 10 Trigonometry Questions
+      // =================================================================
+      function activeQuestion() {
+        return QUESTIONS[state.questionIdx] || QUESTIONS[0];
+      }
+
+      function renderPondFish(tier) {
+        const container = document.getElementById('pondFishContainer');
+        container.innerHTML = '';
+        const spots = [
+          { left: '16%', top: '38%', flip: false },
+          { left: '47%', top: '65%', flip: true },
+          { left: '72%', top: '44%', flip: false }
+        ];
+        spots.forEach(function (sp, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-action', 'pond-fish-tap');
+          btn.className = 'fish-cruising absolute px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/30 border border-white/35 text-white text-xs font-extrabold cursor-pointer transition-transform hover:scale-105 flex items-center gap-1';
+          btn.style.left = sp.left;
+          btn.style.top = sp.top;
+          btn.style.animationDelay = (idx * 0.4) + 's';
+          btn.innerHTML = `<span style="display:inline-block;transform:${sp.flip ? 'scaleX(-1)' : 'scaleX(1)'}">${tier.emoji}</span><span>${tier.rarity} +${tier.points}</span>`;
+          container.appendChild(btn);
+        });
+      }
+
+      function setQuestionChoicesEnabled(enabled) {
+        const tag = document.getElementById('questionLockTag');
+        if (enabled) {
+          tag.textContent = state.answeredCorrect ? 'Tuntas ✓' : 'Ikan Diangkat! Jawab Soal';
+          tag.className = 'px-2.5 py-1 rounded-full bg-teal-100 text-teal-950 text-xs font-extrabold';
+        } else {
+          tag.textContent = 'Angkat Ikan Dulu (100%)';
+          tag.className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold';
+        }
+
+        document.querySelectorAll('.choice-option-btn').forEach(function (btn) {
+          btn.disabled = !enabled;
+          if (!enabled) {
+            btn.classList.add('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+          } else {
+            btn.classList.remove('opacity-50', 'cursor-not-allowed', 'pointer-events-none');
+          }
+        });
+      }
+
+      function setStage(stageName) {
+        clearFishingTimers();
+        state.stage = stageName;
+
+        const pill = document.getElementById('stageStatusPill');
+        const castBox = document.getElementById('stageCastBox');
+        const biteBox = document.getElementById('stageBiteBox');
+        const reelBox = document.getElementById('stageReelBox');
+        const landedBox = document.getElementById('stageLandedBox');
+        const bobber = document.getElementById('fishingBobber');
+        const ripple = document.getElementById('bobberRippleEl');
+        const biteBanner = document.getElementById('biteAlertBanner');
+        const lineEl = document.getElementById('fishingLineSvg');
+
+        castBox.classList.add('hidden');
+        biteBox.classList.add('hidden');
+        reelBox.classList.add('hidden');
+        landedBox.classList.add('hidden');
+        biteBanner.classList.add('hidden');
+        ripple.classList.add('hidden');
+
+        const q = activeQuestion();
+        const tier = FISH_TIERS[q.tier] || FISH_TIERS.common;
+
+        if (stageName === 'cast') {
+          pill.textContent = 'Tahap 1/4: Lempar Kail (Cast)';
+          castBox.classList.remove('hidden');
+          bobber.classList.add('hidden');
+          lineEl.setAttribute('opacity', '0');
+          setQuestionChoicesEnabled(state.answeredCorrect);
+
+          state.castPower = 15;
+          state.castDir = 1;
+          state.castInterval = setInterval(function () {
+            state.castPower += state.castDir * 4;
+            if (state.castPower >= 100) {
+              state.castPower = 100;
+              state.castDir = -1;
+            } else if (state.castPower <= 10) {
+              state.castPower = 10;
+              state.castDir = 1;
+            }
+            document.getElementById('castPowerBadge').textContent = state.castPower + '%';
+            document.getElementById('castBarFill').style.width = state.castPower + '%';
+          }, 34);
+        } else if (stageName === 'bite') {
+          pill.textContent = 'Tahap 2/4: Gigitan (Bite)';
+          biteBox.classList.remove('hidden');
+          bobber.classList.remove('hidden');
+          bobber.classList.remove('bobber-bite');
+          lineEl.setAttribute('opacity', '0.85');
+          document.getElementById('biteDescText').textContent = 'Pelampung mengambang... tunggu tanda IKAN MENGGIGIT!';
+          setQuestionChoicesEnabled(state.answeredCorrect);
+
+          state.biteTimeout = setTimeout(function () {
+            AudioEngine.biteSfx();
+            bobber.classList.add('bobber-bite');
+            ripple.classList.remove('hidden');
+            biteBanner.classList.remove('hidden');
+            document.getElementById('biteDescText').innerHTML = '❗ <strong>IKAN MENGGIGIT!</strong> Tarik kail sekarang (Klik / <strong>Spasi</strong>)!';
+          }, 900);
+        } else if (stageName === 'reel') {
+          pill.textContent = 'Tahap 3/4: Gulung / Tarik Kail (Reel)';
+          reelBox.classList.remove('hidden');
+          bobber.classList.remove('hidden');
+          bobber.classList.add('bobber-bite');
+          biteBanner.classList.add('hidden');
+          setQuestionChoicesEnabled(state.answeredCorrect);
+
+          state.reelProgress = 22;
+          state.tensionPos = 58;
+          state.holdingReel = false;
+          updateReelBars();
+          state.lastReelTime = performance.now();
+
+          function reelLoop(now) {
+            if (state.stage !== 'reel') return;
+            const dt = Math.min(0.05, (now - state.lastReelTime) / 1000);
+            state.lastReelTime = now;
+
+            if (state.holdingReel) {
+              state.tensionPos = Math.min(100, state.tensionPos + 44 * dt);
+            } else {
+              state.tensionPos = Math.max(0, state.tensionPos - 30 * dt);
+            }
+
+            const pointerEl = document.getElementById('tensionPointerEl');
+            if (pointerEl) {
+              pointerEl.style.left = state.tensionPos.toFixed(1) + '%';
+            }
+
+            const inGreen = state.tensionPos >= 42 && state.tensionPos <= 78;
+            const tensText = document.getElementById('tensionStatusText');
+            if (inGreen) {
+              state.reelProgress = Math.min(100, state.reelProgress + 38 * dt);
+              if (tensText) {
+                tensText.textContent = 'Di Zona Hijau! Menggulung Kail...';
+                tensText.className = 'font-mono text-emerald-700 font-extrabold';
+              }
+            } else {
+              state.reelProgress = Math.max(0, state.reelProgress - 10 * dt);
+              if (tensText) {
+                tensText.textContent = state.tensionPos < 42 ? 'Tahan / Tekan Spasi ke Zona Hijau' : 'Lepas Sebentar ke Zona Hijau';
+                tensText.className = 'font-mono text-amber-700 font-bold';
+              }
+            }
+
+            updateReelBars();
+
+            if (state.reelProgress >= 100) {
+              state.holdingReel = false;
+              AudioEngine.correctSfx();
+              setStage('question');
+              showToast('🪝', tier.name + ' (' + tier.rarity + ') terangkat!', 'success');
+              return;
+            }
+
+            state.reelRaf = requestAnimationFrame(reelLoop);
+          }
+
+          state.reelRaf = requestAnimationFrame(reelLoop);
+        } else if (stageName === 'question') {
+          pill.textContent = 'Tahap 4/4: Soal & Jawaban';
+          landedBox.classList.remove('hidden');
+          bobber.classList.add('hidden');
+          lineEl.setAttribute('opacity', '0');
+          document.getElementById('landedFishEmoji').textContent = tier.emoji;
+          document.getElementById('landedFishTitle').textContent = tier.name + ' (' + tier.rarity + ' • +' + tier.points + ' pts) Terangkat!';
+          setQuestionChoicesEnabled(true);
+        }
+      }
+
+      function updateReelBars() {
+        const pct = Math.min(100, Math.round(state.reelProgress));
+        document.getElementById('reelPercentBadge').textContent = pct + '%';
+        document.getElementById('catchProgressReadout').textContent = pct + '%';
+        document.getElementById('reelCatchFill').style.width = pct + '%';
+      }
+
+      function triggerCast() {
+        if (state.stage !== 'cast') return;
+        AudioEngine.castSfx();
+        setStage('bite');
+      }
+
+      function triggerBiteHook() {
+        if (state.stage !== 'bite') return;
+        AudioEngine.uiClick();
+        setStage('reel');
+      }
+
+      function triggerReelPulse() {
+        if (state.stage !== 'reel') return;
+        state.reelProgress = Math.min(100, state.reelProgress + 12);
+        state.holdingReel = true;
+        clearTimeout(state.tapHoldTimer);
+        state.tapHoldTimer = setTimeout(function () {
+          state.holdingReel = false;
+        }, 260);
+        AudioEngine.reelSfx(state.reelProgress);
+        updateReelBars();
+
+        if (state.reelProgress >= 100) {
+          state.holdingReel = false;
+          AudioEngine.correctSfx();
+          setStage('question');
+          const tier = FISH_TIERS[activeQuestion().tier] || FISH_TIERS.common;
+          showToast('🪝', tier.name + ' (' + tier.rarity + ') terangkat!', 'success');
+        }
+      }
+
+      function renderArenaQuestion() {
+        const q = activeQuestion();
+        const tier = FISH_TIERS[q.tier] || FISH_TIERS.common;
+        const rec = state.records[q.id];
+        state.answeredCorrect = rec.status === 'correct';
+
+        refreshHeaderAndSummary();
+        document.getElementById('arenaQuestionIndicator').textContent = 'Soal ' + (state.questionIdx + 1) + ' dari ' + QUESTIONS.length;
+        document.getElementById('arenaScoreBadge').textContent = '⭐ Skor: ' + state.score;
+
+        const tierBadge = document.getElementById('arenaFishTierBadge');
+        tierBadge.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold ' + tier.badgeStyle;
+        tierBadge.textContent = tier.emoji + ' ' + tier.rarity + ' • +' + tier.points + ' pts';
+
+        document.getElementById('arenaTopicLabel').textContent = q.topic;
+        document.getElementById('questionPromptText').textContent = q.prompt;
+        document.getElementById('questionEquationBox').textContent = '$$' + q.equation + '$$';
+
+        const choicesEl = document.getElementById('questionChoicesList');
+        choicesEl.innerHTML = '';
+
+        q.options.forEach(function (opt) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-action', 'pick-choice');
+          btn.setAttribute('data-choice-id', opt.id);
+          btn.className = 'choice-option-btn w-full text-left px-4 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-slate-900 font-bold text-xs sm:text-sm cursor-pointer transition-colors flex items-center justify-between gap-2';
+          btn.innerHTML = `<span class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-mono text-xs font-extrabold flex items-center justify-center shrink-0">${opt.id}</span><span>${opt.label}</span></span><span class="text-sky-700 font-extrabold text-xs">Jawab</span>`;
+          choicesEl.appendChild(btn);
+        });
+
+        renderPondFish(tier);
+
+        const fbCard = document.getElementById('feedbackCard');
+        if (state.answeredCorrect) {
+          renderCorrectSteps(q, tier, false);
+          setStage('question');
+        } else {
+          fbCard.classList.add('hidden');
+          setStage('cast');
+        }
+
+        renderMath(document.getElementById('fishingArenaView'));
+      }
+
+      function renderCorrectSteps(q, tier, justAwarded) {
+        const fbCard = document.getElementById('feedbackCard');
+        fbCard.className = 'rounded-3xl border-2 border-teal-300 bg-teal-50 text-teal-950 shadow-xl p-5 sm:p-6 space-y-3 panel-enter';
+        document.getElementById('feedbackIcon').textContent = tier.emoji;
+        document.getElementById('feedbackTitle').textContent = 'Jawaban Tepat! ' + tier.name + ' Tertangkap';
+        document.getElementById('feedbackSubtitle').textContent = justAwarded ? ('+' + tier.points + ' poin ditambahkan!') : 'Pembahasan langkah demi langkah';
+
+        const listHtml = q.steps.map(function (step, idx) {
+          return `<li class="flex items-start gap-2"><span class="font-mono font-extrabold text-teal-700">${idx + 1}.</span><span>${step}</span></li>`;
+        }).join('');
+
+        const isFinal = state.questionIdx >= QUESTIONS.length - 1;
+        const solvedCount = QUESTIONS.filter(function (item) {
+          return state.records[item.id].status === 'correct';
+        }).length;
+
+        const finalSummaryHtml = isFinal
+          ? `<div class="p-3.5 rounded-2xl bg-sky-100/90 border border-sky-300 text-sky-950 font-bold">Sesi 10 Soal Selesai! Skor Akhir: <span class="font-mono">${state.score}</span> • Tuntas: <span class="font-mono">${solvedCount}/10</span>. Buka Refleksi Pembelajaran untuk meninjau hasil dan catatan diri.</div>`
+          : '';
+
+        document.getElementById('feedbackBody').innerHTML = `
+          <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Pembahasan Langkah demi Langkah:</div>
+          <ul class="space-y-1.5 bg-white p-3.5 rounded-2xl border border-teal-200 text-slate-800">${listHtml}</ul>
+          ${finalSummaryHtml}
+        `;
+
+        document.getElementById('nextQuestionBtn').classList.toggle('hidden', isFinal);
+        document.getElementById('openReflectionAfterQuizBtn').classList.toggle('hidden', !isFinal);
+
+        fbCard.classList.remove('hidden');
+        renderMath(fbCard);
+      }
+
+      function handlePickChoice(choiceId, btnEl) {
+        if (state.stage !== 'question' || state.answeredCorrect) return;
+
+        const q = activeQuestion();
+        const tier = FISH_TIERS[q.tier] || FISH_TIERS.common;
+        const rec = state.records[q.id];
+        const selected = q.options.find(function (o) { return o.id === choiceId; });
+        if (!selected) return;
+
+        rec.attempts += 1;
+
+        if (selected.correct) {
+          AudioEngine.correctSfx();
+          const firstTimeCorrect = rec.status !== 'correct';
+          rec.status = 'correct';
+          state.answeredCorrect = true;
+
+          if (firstTimeCorrect) {
+            state.score += tier.points;
+          }
+
+          refreshHeaderAndSummary();
+          document.getElementById('arenaScoreBadge').textContent = '⭐ Skor: ' + state.score;
+          setQuestionChoicesEnabled(false);
+
+          if (btnEl) {
+            btnEl.classList.remove('bg-sky-50', 'border-sky-200');
+            btnEl.classList.add('bg-teal-100', 'border-teal-500', 'ring-2', 'ring-teal-400');
+          }
+
+          renderCorrectSteps(q, tier, firstTimeCorrect);
+          showToast('🎉', 'Benar! +' + tier.points + ' poin', 'success');
+        } else {
+          AudioEngine.wrongSfx();
+          if (rec.status !== 'correct') {
+            rec.status = 'wrong';
+          }
+
+          const sceneCard = document.getElementById('arenaSceneCard');
+          sceneCard.classList.remove('miss-shake');
+          void sceneCard.offsetWidth;
+          sceneCard.classList.add('miss-shake');
+
+          if (btnEl) {
+            btnEl.classList.add('bg-rose-50', 'border-rose-300', 'opacity-65');
+          }
+
+          const fbCard = document.getElementById('feedbackCard');
+          fbCard.className = 'rounded-3xl border-2 border-amber-300 bg-amber-50 text-amber-950 shadow-xl p-5 sm:p-6 space-y-3 panel-enter';
+          document.getElementById('feedbackIcon').textContent = '💦';
+          document.getElementById('feedbackTitle').textContent = 'Belum Tepat — Soal Dicatat untuk Diulang';
+          document.getElementById('feedbackSubtitle').textContent = 'Percobaan ke-' + rec.attempts + ' pada soal ini';
+          document.getElementById('feedbackBody').innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-white border border-amber-200 text-slate-800 space-y-1">
+              <div class="font-extrabold text-amber-900">Petunjuk &amp; Pembahasan Singkat:</div>
+              <p>${q.hint}</p>
+              <p class="text-xs text-slate-600 pt-1"><strong>Langkah Awal:</strong> ${q.steps[0]}</p>
+            </div>
+          `;
+          document.getElementById('nextQuestionBtn').classList.add('hidden');
+          document.getElementById('openReflectionAfterQuizBtn').classList.add('hidden');
+          fbCard.classList.remove('hidden');
+          renderMath(fbCard);
+          showToast('💦', 'Kurang tepat! Cek petunjuk lalu coba lagi.', 'warn');
+        }
+      }
+
+      function resetAllProgress() {
+        clearFishingTimers();
+        state.score = 0;
+        state.questionIdx = 0;
+        state.answeredCorrect = false;
+        initRecords();
+        refreshHeaderAndSummary();
+        if (state.view === 'arena') {
+          renderArenaQuestion();
+        }
+        showToast('🔄', 'Progres permainan telah direset.', 'info');
+      }
+
+      // =================================================================
+      // 7. Global Event Listeners & Keyboard Controls
+      // =================================================================
+      document.addEventListener('click', function (ev) {
+        const target = ev.target.closest('[data-action]');
+        if (!target) return;
+
+        const action = target.getAttribute('data-action');
+        AudioEngine.ensureCtx();
+
+        if (action === 'go-main-menu') {
+          closeLearningModal();
+          switchView('main-menu');
+        } else if (action === 'start-fishing') {
+          closeLearningModal();
+          const allDone = QUESTIONS.every(function (q) {
+            return state.records[q.id].status === 'correct';
+          });
+          if (allDone) {
+            state.score = 0;
+            state.questionIdx = 0;
+            initRecords();
+          }
+          switchView('arena');
+        } else if (action === 'play-again') {
+          closeLearningModal();
+          resetAllProgress();
+          switchView('arena');
+        } else if (action === 'reset-progress') {
+          closeLearningModal();
+          resetAllProgress();
+        } else if (action === 'open-modal') {
+          openLearningModal(target.getAttribute('data-modal'));
+        } else if (action === 'close-modal') {
+          closeLearningModal();
+        } else if (action === 'switch-example') {
+          AudioEngine.uiClick();
+          renderMateriExample(target.getAttribute('data-example'));
+        } else if (action === 'save-reflection') {
+          saveReflectionToStorage();
+        } else if (action === 'copy-reflection') {
+          copyReflectionSummary();
+        } else if (action === 'retry-wrong-questions') {
+          closeLearningModal();
+          const firstWrong = QUESTIONS.findIndex(function (q) {
+            return state.records[q.id].status !== 'correct';
+          });
+          if (firstWrong === -1) {
+            showToast('🌟', 'Semua 10 soal sudah terjawab benar!', 'success');
+            return;
+          }
+          state.questionIdx = firstWrong;
+          switchView('arena');
+        } else if (action === 'toggle-bgm') {
+          AudioEngine.bgmOn = !AudioEngine.bgmOn;
+          if (AudioEngine.bgmOn) {
+            AudioEngine.startBgm();
+          } else {
+            AudioEngine.stopBgm();
+          }
+          refreshHeaderAndSummary();
+          AudioEngine.uiClick();
+        } else if (action === 'toggle-sfx') {
+          AudioEngine.sfxOn = !AudioEngine.sfxOn;
+          refreshHeaderAndSummary();
+          if (AudioEngine.sfxOn) {
+            AudioEngine.uiClick();
+          }
+        } else if (action === 'cast-action') {
+          triggerCast();
+        } else if (action === 'bite-action') {
+          triggerBiteHook();
+        } else if (action === 'reel-action') {
+          triggerReelPulse();
+        } else if (action === 'retry-cast') {
+          AudioEngine.uiClick();
+          setStage('cast');
+        } else if (action === 'pond-area-click' || action === 'pond-fish-tap') {
+          AudioEngine.uiClick();
+          if (state.stage === 'cast') triggerCast();
+          else if (state.stage === 'bite') triggerBiteHook();
+          else if (state.stage === 'reel') triggerReelPulse();
+          else showToast('🐟', 'Ikan target sudah terangkat! Jawab soal di panel kanan.', 'info');
+        } else if (action === 'pick-choice') {
+          handlePickChoice(target.getAttribute('data-choice-id'), target);
+        } else if (action === 'next-question') {
+          AudioEngine.uiClick();
+          if (state.questionIdx < QUESTIONS.length - 1) {
+            state.questionIdx += 1;
+            renderArenaQuestion();
+          } else {
+            openLearningModal('refleksi');
+          }
+        }
+      });
+
+      document.addEventListener('input', function (ev) {
+        if (ev.target && ev.target.getAttribute('data-action') === 'save-reflection') {
+          saveReflectionToStorage();
+        }
+      });
+
+      const reelBtn = document.getElementById('reelActionBtn');
+      if (reelBtn) {
+        reelBtn.addEventListener('pointerdown', function () {
+          if (state.stage === 'reel') {
+            state.holdingReel = true;
+          }
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (evtName) {
+          reelBtn.addEventListener(evtName, function () {
+            state.holdingReel = false;
+          });
+        });
+      }
+
+      document.addEventListener('keydown', function (ev) {
+        if (state.view !== 'arena') return;
+        const modalOpen = !document.getElementById('learningModalBackdrop').classList.contains('hidden');
+        if (modalOpen) return;
+
+        if (ev.code === 'Space') {
+          if (state.stage === 'cast' && !ev.repeat) {
+            ev.preventDefault();
+            triggerCast();
+          } else if (state.stage === 'bite' && !ev.repeat) {
+            ev.preventDefault();
+            triggerBiteHook();
+          } else if (state.stage === 'reel') {
+            ev.preventDefault();
+            if (!ev.repeat) {
+              triggerReelPulse();
+            } else {
+              state.holdingReel = true;
+            }
+          }
+        }
+      });
+
+      document.addEventListener('keyup', function (ev) {
+        if (ev.code === 'Space') {
+          state.holdingReel = false;
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        refreshHeaderAndSummary();
+        renderMath(document.body);
+      });
+    })();
+  </script>
+</body>
+</html>
